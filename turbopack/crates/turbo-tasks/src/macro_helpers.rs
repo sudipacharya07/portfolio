@@ -48,6 +48,13 @@ pub fn get_persistence_from_inputs(inputs: &impl TaskInput) -> TaskPersistence {
     }
 }
 
+/// Computes `TaskInput::is_resolved` for the call's inputs at the macro-generated callsite, on
+/// the fully concrete tuple type.  Avoids the macro gencode needing to import the type
+#[inline(always)]
+pub fn is_resolved_inputs(inputs: &impl TaskInput) -> bool {
+    inputs.is_resolved()
+}
+
 pub fn get_persistence_from_inputs_and_this(
     this: RawVc,
     inputs: &impl TaskInput,
