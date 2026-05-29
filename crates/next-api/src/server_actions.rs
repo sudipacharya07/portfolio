@@ -3,6 +3,7 @@ use std::{collections::BTreeMap, io::Write};
 use anyhow::{Context, Result, bail};
 use bincode::{Decode, Encode};
 use next_core::{
+    next_config::NextConfig,
     next_manifests::{
         ActionLayer, ActionManifestModuleId, ActionManifestWorkerEntry, ServerReferenceManifest,
     },
@@ -21,11 +22,13 @@ use swc_core::{
 };
 use turbo_rcstr::{RcStr, rcstr};
 use turbo_tasks::{
-    FxIndexMap, NonLocalValue, OperationVc, ResolvedVc, TryFlatJoinIterExt, Vc, trace::TraceRawVcs,
+    FxIndexMap, FxIndexSet, NonLocalValue, OperationVc, ReadRef, ResolvedVc, TryFlatJoinIterExt,
+    TryJoinIterExt, ValueToString, Vc, trace::TraceRawVcs,
 };
 use turbo_tasks_fs::{self, File, FileContent, FileSystemPath, rope::RopeBuilder};
+use turbo_tasks_hash::{HashAlgorithm, deterministic_hash, hash_xxh3_hash128};
 use turbopack_core::{
-    asset::AssetContent,
+    asset::{Asset, AssetContent},
     chunk::{
         ChunkItem, ChunkItemExt, ChunkableModule, ChunkingContext, EvaluatableAsset, ModuleId,
     },
@@ -33,20 +36,20 @@ use turbopack_core::{
     file_source::FileSource,
     ident::AssetIdent,
     module::Module,
-    module_graph::{ModuleGraph, ModuleGraphLayer, async_module_info::AsyncModulesInfo},
+    module_graph::{GraphTraversalAction, ModuleGraph, ModuleGraphLayer},
     output::OutputAsset,
+    raw_module::RawModule,
     reference_type::{EcmaScriptModulesReferenceSubType, ReferenceType},
     resolve::ModulePart,
     virtual_output::VirtualOutputAsset,
     virtual_source::VirtualSource,
 };
 use turbopack_ecmascript::{
-    EcmascriptParsable, chunk::EcmascriptChunkPlaceable, parse::ParseResult,
+    EcmascriptParsable,
+    chunk::{EcmascriptChunkItem, EcmascriptChunkItemExt, EcmascriptChunkPlaceable},
+    parse::ParseResult,
     tree_shake::part::module::EcmascriptModulePartAsset,
 };
-
-/// Metadata for a server action: (layer, exported_name, filename)
-type ActionMetadata = (ActionLayer, String, String);
 
 #[turbo_tasks::value]
 pub(crate) struct ServerActionsManifest {
@@ -71,6 +74,7 @@ pub(crate) async fn create_server_actions_manifest(
     rsc_asset_context: Vc<Box<dyn AssetContext>>,
     module_graph: Vc<ModuleGraph>,
     chunking_context: Vc<Box<dyn ChunkingContext>>,
+    next_config: Vc<NextConfig>,
 ) -> Result<Vc<ServerActionsManifest>> {
     let loader =
         build_server_actions_loader(project_path, page_name.clone(), actions, rsc_asset_context);
@@ -85,7 +89,9 @@ pub(crate) async fn create_server_actions_manifest(
         runtime,
         actions,
         chunk_item,
-        module_graph.async_module_info(),
+        module_graph,
+        chunking_context,
+        next_config,
     )
     .await?;
     Ok(ServerActionsManifest {
@@ -161,8 +167,12 @@ async fn build_manifest(
     runtime: NextRuntime,
     actions: Vc<AllActions>,
     chunk_item: Vc<Box<dyn ChunkItem>>,
-    async_module_info: Vc<AsyncModulesInfo>,
+    module_graph: Vc<ModuleGraph>,
+    chunking_context: Vc<Box<dyn ChunkingContext>>,
+    next_config: Vc<NextConfig>,
 ) -> Result<ResolvedVc<Box<dyn OutputAsset>>> {
+    let async_module_info = module_graph.async_module_info();
+
     let manifest_path_prefix = &page_name;
     let manifest_path = node_root.join(&format!(
         "server/app{manifest_path_prefix}/server-reference-manifest.json",
@@ -184,22 +194,60 @@ async fn build_manifest(
         NextRuntime::NodeJs => &mut manifest.node,
     };
 
-    // Collect all the action metadata including filenames and location
-    let mut action_metadata: Vec<(String, ActionMetadata)> = Vec::new();
-    for (hash_id, (layer, meta, module)) in actions_value.iter() {
-        // Use source_path from the action comment if available (contains original .ts/.tsx path),
-        // otherwise fall back to module.ident().path() (may be compiled .js path)
-        let filename = if !meta.source_path.is_empty() {
-            meta.source_path.clone()
-        } else {
-            module.ident().await?.path.to_string()
-        };
-
-        action_metadata.push((hash_id.clone(), (*layer, meta.name.clone(), filename)));
+    struct ActionMetadata {
+        #[allow(dead_code)]
+        layer: ActionLayer,
+        exported_name: String,
+        filename: String,
+        code_hash: Option<ReadRef<RcStr>>,
     }
 
+    let durable_use_cache_entries = *next_config.enable_durable_use_cache_entries().await?;
+    // Collect all the action metadata including filenames and location
+    let action_metadata: Vec<(String, ActionMetadata)> = actions_value
+        .iter()
+        .map(async |(hash_id, (layer, meta, module))| {
+            // Use source_path from the action comment if available (contains original .ts/.tsx
+            // path), otherwise fall back to module.ident().path() (may be compiled .js
+            // path)
+            let filename = if !meta.source_path.is_empty() {
+                meta.source_path.clone()
+            } else {
+                module.ident().await?.path.to_string()
+            };
+
+            Ok((
+                hash_id.clone(),
+                ActionMetadata {
+                    layer: *layer,
+                    exported_name: meta.name.clone(),
+                    filename,
+                    code_hash: if durable_use_cache_entries {
+                        // TODO only do this for "use cache" functions, not all server actions
+                        Some(
+                            compute_subtree_content_hash(module_graph, **module, chunking_context)
+                                .await?,
+                        )
+                    } else {
+                        None
+                    },
+                },
+            ))
+        })
+        .try_join()
+        .await?;
+
     // Now create the manifest entries
-    for (hash_id, (_layer, name, filename)) in &action_metadata {
+    for (
+        hash_id,
+        ActionMetadata {
+            layer: _,
+            exported_name,
+            filename,
+            code_hash,
+        },
+    ) in &action_metadata
+    {
         let entry = mapping.entry(hash_id.as_str()).or_default();
         entry.workers.insert(
             &key,
@@ -208,13 +256,14 @@ async fn build_manifest(
                 is_async: async_module_info
                     .is_async(chunk_item.module().to_resolved().await?)
                     .await?,
-                exported_name: name.as_str(),
+                exported_name: exported_name.as_str(),
                 filename: filename.as_str(),
+                code_hash: code_hash.as_ref().map(|h| h.as_str()),
             },
         );
 
         // Hoist the filename and exported_name to the entry level
-        entry.exported_name = name.as_str();
+        entry.exported_name = exported_name.as_str();
         entry.filename = filename.as_str();
     }
 
@@ -260,6 +309,75 @@ pub async fn to_rsc_context(
         .to_resolved()
         .await?;
     Ok(module)
+}
+
+#[turbo_tasks::function]
+async fn compute_subtree_content_hash(
+    module_graph: ResolvedVc<ModuleGraph>,
+    entry: ResolvedVc<Box<dyn Module>>,
+    chunking_context: Vc<Box<dyn ChunkingContext>>,
+) -> Result<Vc<RcStr>> {
+    let module_graph_value = module_graph.await?;
+    let async_module_info = module_graph.async_module_info();
+
+    let mut modules = FxIndexSet::default();
+    module_graph_value.traverse_edges_dfs(
+        std::iter::once(entry),
+        &mut (),
+        |_, target, _| {
+            modules.insert(target);
+            Ok(GraphTraversalAction::Continue)
+        },
+        |_, _, _| Ok(()),
+        true,
+    )?;
+
+    let hashes = modules
+        .into_iter()
+        .map(async |m| {
+            let ident = m.ident().to_string().await?;
+            Ok(
+                if let Some(m) = ResolvedVc::try_downcast_type::<RawModule>(m) {
+                    let content_hash = m
+                        .source()
+                        .await?
+                        .with_context(|| format!("failed to get source for traced module {ident}"))?
+                        .content()
+                        .hash(HashAlgorithm::Xxh3Hash128Hex)
+                        .await?;
+                    // Traced module
+                    hash_xxh3_hash128((ident, content_hash))
+                } else if let Some(placeable_module) =
+                    ResolvedVc::try_downcast::<Box<dyn EcmascriptChunkPlaceable>>(m)
+                {
+                    let chunk_item = placeable_module
+                        .as_chunk_item(*module_graph, chunking_context)
+                        .to_resolved()
+                        .await?;
+                    let chunk_item =
+                        ResolvedVc::try_downcast::<Box<dyn EcmascriptChunkItem>>(chunk_item)
+                            .unwrap();
+                    let async_info = if async_module_info.is_async(m).await? {
+                        Some(module_graph.referenced_async_modules(*m))
+                    } else {
+                        None
+                    };
+                    let code = chunk_item.code(async_info).await?;
+                    hash_xxh3_hash128((ident, code.source_code()))
+                } else {
+                    bail!(
+                        "Failed to compute hash for module {ident}: not a RawModule or \
+                         ChunkableModule"
+                    );
+                },
+            )
+        })
+        .try_join()
+        .await?;
+
+    Ok(Vc::cell(
+        deterministic_hash("", hashes, HashAlgorithm::Xxh3Hash128Hex).into(),
+    ))
 }
 
 /// Server action info for JSON parsing
