@@ -2,12 +2,17 @@ import { defineRule } from '../utils/define-rule'
 import * as path from 'path'
 import * as fs from 'fs'
 import { getRootDirs } from '../utils/get-root-dirs'
+import {
+  defaultPageExtensions,
+  getPageExtensions,
+} from '../utils/page-extensions'
 
 import {
   getUrlFromPagesDirectories,
   normalizeURL,
   execOnce,
   getUrlFromAppDirectory,
+  type DirectoryWithPageExtensions,
 } from '../utils/url'
 
 const pagesDirWarning = execOnce((pagesDirs) => {
@@ -73,6 +78,25 @@ export default defineRule({
     const [customPagesDirectory] = ruleOptions
 
     const rootDirs = getRootDirs(context)
+    const rootDirsWithPageExtensions = rootDirs.map((rootDir) => ({
+      rootDir,
+      pageExtensions: getPageExtensions(rootDir),
+    }))
+
+    const getDirectoryPageExtensions = (directory: string) => {
+      const matchingRootDir = rootDirsWithPageExtensions
+        .filter(
+          ({ rootDir }) =>
+            directory === rootDir ||
+            directory.startsWith(`${rootDir}${path.sep}`)
+        )
+        .sort(
+          (rootDirA, rootDirB) =>
+            rootDirB.rootDir.length - rootDirA.rootDir.length
+        )[0]
+
+      return matchingRootDir?.pageExtensions ?? defaultPageExtensions
+    }
 
     const pagesDirs = (
       customPagesDirectory
@@ -83,23 +107,33 @@ export default defineRule({
           ])
     ).flat()
 
-    const foundPagesDirs = pagesDirs.filter((dir) => {
-      if (fsExistsSyncCache[dir] === undefined) {
-        fsExistsSyncCache[dir] = fs.existsSync(dir)
-      }
-      return fsExistsSyncCache[dir]
-    })
+    const foundPagesDirs: DirectoryWithPageExtensions[] = pagesDirs
+      .filter((dir) => {
+        if (fsExistsSyncCache[dir] === undefined) {
+          fsExistsSyncCache[dir] = fs.existsSync(dir)
+        }
+        return fsExistsSyncCache[dir]
+      })
+      .map((directory) => ({
+        directory,
+        pageExtensions: getDirectoryPageExtensions(directory),
+      }))
 
     const appDirs = rootDirs
       .map((dir) => [path.join(dir, 'app'), path.join(dir, 'src', 'app')])
       .flat()
 
-    const foundAppDirs = appDirs.filter((dir) => {
-      if (fsExistsSyncCache[dir] === undefined) {
-        fsExistsSyncCache[dir] = fs.existsSync(dir)
-      }
-      return fsExistsSyncCache[dir]
-    })
+    const foundAppDirs: DirectoryWithPageExtensions[] = appDirs
+      .filter((dir) => {
+        if (fsExistsSyncCache[dir] === undefined) {
+          fsExistsSyncCache[dir] = fs.existsSync(dir)
+        }
+        return fsExistsSyncCache[dir]
+      })
+      .map((directory) => ({
+        directory,
+        pageExtensions: getDirectoryPageExtensions(directory),
+      }))
 
     // warn if there are no pages and app directories
     if (foundPagesDirs.length === 0 && foundAppDirs.length === 0) {

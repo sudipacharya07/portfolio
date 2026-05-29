@@ -1,34 +1,77 @@
 import * as path from 'path'
 import * as fs from 'fs'
 
+export type DirectoryWithPageExtensions = {
+  directory: string
+  pageExtensions: string[]
+}
+
 // Cache for fs.readdirSync lookup.
 // Prevent multiple blocking IO requests that have already been calculated.
 const fsReadDirSyncCache = {}
 
+const normalizePageExtensions = (pageExtensions: string[]) =>
+  Array.from(
+    new Set(
+      pageExtensions.map((pageExtension) => pageExtension.replace(/^\./, ''))
+    )
+  ).sort(
+    (pageExtensionA, pageExtensionB) =>
+      pageExtensionB.length - pageExtensionA.length
+  )
+
+const removePageExtension = (
+  filename: string,
+  pageExtensions: string[]
+): string | null => {
+  for (const pageExtension of normalizePageExtensions(pageExtensions)) {
+    const extensionSuffix = `.${pageExtension}`
+
+    if (filename.endsWith(extensionSuffix)) {
+      return filename.slice(0, -extensionSuffix.length)
+    }
+  }
+
+  return null
+}
+
 /**
  * Recursively parse directory for page URLs.
  */
-function parseUrlForPages(urlprefix: string, directory: string) {
+function parseUrlForPages(
+  urlprefix: string,
+  directory: string,
+  pageExtensions: string[]
+) {
   fsReadDirSyncCache[directory] ??= fs.readdirSync(directory, {
     withFileTypes: true,
   })
   const res = []
   fsReadDirSyncCache[directory].forEach((dirent) => {
-    // TODO: this should account for all page extensions
-    // not just js(x) and ts(x)
-    if (/(\.(j|t)sx?)$/.test(dirent.name)) {
-      if (/^index(\.(j|t)sx?)$/.test(dirent.name)) {
-        res.push(
-          `${urlprefix}${dirent.name.replace(/^index(\.(j|t)sx?)$/, '')}`
+    const dirPath = path.join(directory, dirent.name)
+
+    if (dirent.isDirectory() && !dirent.isSymbolicLink()) {
+      res.push(
+        ...parseUrlForPages(
+          urlprefix + dirent.name + '/',
+          dirPath,
+          pageExtensions
         )
-      }
-      res.push(`${urlprefix}${dirent.name.replace(/(\.(j|t)sx?)$/, '')}`)
-    } else {
-      const dirPath = path.join(directory, dirent.name)
-      if (dirent.isDirectory() && !dirent.isSymbolicLink()) {
-        res.push(...parseUrlForPages(urlprefix + dirent.name + '/', dirPath))
-      }
+      )
+      return
     }
+
+    const pagePath = removePageExtension(dirent.name, pageExtensions)
+
+    if (pagePath == null) {
+      return
+    }
+
+    if (pagePath === 'index') {
+      res.push(`${urlprefix}`)
+    }
+
+    res.push(`${urlprefix}${pagePath}`)
   })
   return res
 }
@@ -36,25 +79,42 @@ function parseUrlForPages(urlprefix: string, directory: string) {
 /**
  * Recursively parse app directory for URLs.
  */
-function parseUrlForAppDir(urlprefix: string, directory: string) {
+function parseUrlForAppDir(
+  urlprefix: string,
+  directory: string,
+  pageExtensions: string[]
+) {
   fsReadDirSyncCache[directory] ??= fs.readdirSync(directory, {
     withFileTypes: true,
   })
   const res = []
   fsReadDirSyncCache[directory].forEach((dirent) => {
-    // TODO: this should account for all page extensions
-    // not just js(x) and ts(x)
-    if (/(\.(j|t)sx?)$/.test(dirent.name)) {
-      if (/^page(\.(j|t)sx?)$/.test(dirent.name)) {
-        res.push(`${urlprefix}${dirent.name.replace(/^page(\.(j|t)sx?)$/, '')}`)
-      } else if (!/^layout(\.(j|t)sx?)$/.test(dirent.name)) {
-        res.push(`${urlprefix}${dirent.name.replace(/(\.(j|t)sx?)$/, '')}`)
-      }
-    } else {
-      const dirPath = path.join(directory, dirent.name)
-      if (dirent.isDirectory(dirPath) && !dirent.isSymbolicLink()) {
-        res.push(...parseUrlForPages(urlprefix + dirent.name + '/', dirPath))
-      }
+    const dirPath = path.join(directory, dirent.name)
+
+    if (dirent.isDirectory() && !dirent.isSymbolicLink()) {
+      res.push(
+        ...parseUrlForPages(
+          urlprefix + dirent.name + '/',
+          dirPath,
+          pageExtensions
+        )
+      )
+      return
+    }
+
+    const pagePath = removePageExtension(dirent.name, pageExtensions)
+
+    if (pagePath == null) {
+      return
+    }
+
+    if (pagePath === 'page') {
+      res.push(`${urlprefix}`)
+      return
+    }
+
+    if (pagePath !== 'layout') {
+      res.push(`${urlprefix}${pagePath}`)
     }
   })
   return res
@@ -136,13 +196,15 @@ export function normalizeAppPath(route: string) {
  */
 export function getUrlFromPagesDirectories(
   urlPrefix: string,
-  directories: string[]
+  directories: DirectoryWithPageExtensions[]
 ) {
   return Array.from(
     // De-duplicate similar pages across multiple directories.
     new Set(
       directories
-        .flatMap((directory) => parseUrlForPages(urlPrefix, directory))
+        .flatMap(({ directory, pageExtensions }) =>
+          parseUrlForPages(urlPrefix, directory, pageExtensions)
+        )
         .map(
           // Since the URLs are normalized we add `^` and `$` to the RegExp to make sure they match exactly.
           (url) => `^${normalizeURL(url)}$`
@@ -156,13 +218,15 @@ export function getUrlFromPagesDirectories(
 
 export function getUrlFromAppDirectory(
   urlPrefix: string,
-  directories: string[]
+  directories: DirectoryWithPageExtensions[]
 ) {
   return Array.from(
     // De-duplicate similar pages across multiple directories.
     new Set(
       directories
-        .map((directory) => parseUrlForAppDir(urlPrefix, directory))
+        .map(({ directory, pageExtensions }) =>
+          parseUrlForAppDir(urlPrefix, directory, pageExtensions)
+        )
         .flat()
         .map(
           // Since the URLs are normalized we add `^` and `$` to the RegExp to make sure they match exactly.
