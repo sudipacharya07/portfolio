@@ -86,7 +86,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1231",
+             "code": "E1308",
              "description": "Next.js encountered uncached data in generateMetadata().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -119,11 +119,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-route". Read more: https://nextjs.org/docs/messages/prerender-error
 
              > Export encountered errors on 1 path:
@@ -136,11 +136,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-route". Read more: https://nextjs.org/docs/messages/prerender-error
              Export encountered an error on /dynamic-metadata-static-route/page: /dynamic-metadata-static-route, exiting the build."
             `)
@@ -158,7 +158,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1265",
+             "code": "E1314",
              "description": "Next.js encountered uncached data during prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -194,10 +194,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at Dynamic (app/dynamic-metadata-error-route/page.tsx:20:16)
@@ -222,10 +222,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at main (<anonymous>)
@@ -246,10 +246,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at Dynamic (webpack:///app/dynamic-metadata-error-route/page.tsx:20:16)
@@ -274,10 +274,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at a (<next-dist-dir>)
@@ -325,7 +325,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1231",
+             "code": "E1308",
              "description": "Next.js encountered uncached data in generateMetadata().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -358,11 +358,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-with-suspense". Read more: https://nextjs.org/docs/messages/prerender-error
 
              > Export encountered errors on 1 path:
@@ -375,11 +375,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-with-suspense". Read more: https://nextjs.org/docs/messages/prerender-error
              Export encountered an error on /dynamic-metadata-static-with-suspense/page: /dynamic-metadata-static-with-suspense, exiting the build."
             `)
@@ -397,7 +397,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1231",
+             "code": "E1308",
              "description": "Next.js encountered uncached data in generateMetadata().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -430,11 +430,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-with-suspense-above-body". Read more: https://nextjs.org/docs/messages/prerender-error
 
              > Export encountered errors on 1 path:
@@ -447,11 +447,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-with-suspense-above-body". Read more: https://nextjs.org/docs/messages/prerender-error
              Export encountered an error on /dynamic-metadata-static-with-suspense-above-body/page: /dynamic-metadata-static-with-suspense-above-body, exiting the build."
             `)
@@ -469,7 +469,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1231",
+             "code": "E1308",
              "description": "Next.js encountered uncached data in generateMetadata().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -502,11 +502,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-with-instant-false". Read more: https://nextjs.org/docs/messages/prerender-error
 
              > Export encountered errors on 1 path:
@@ -519,11 +519,11 @@ describe('Cache Components Errors', () => {
              This route's metadata is blocked, but the rest of its content can be prerendered.
 
              Ways to fix this:
-               - Use a static metadata export instead of \`generateMetadata()\`
-               - Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
-               - Add a dynamic data access (e.g. \`await connection()\`) to the page to render it at request time
+               - [static] Use a static metadata export instead of \`generateMetadata()\`
+               - [cache] Cache the metadata with \`"use cache"\` in \`generateMetadata()\`
+               - [dynamic] Render a marker component that calls \`await connection()\` inside \`<Suspense>\` on the page
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-metadata
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-metadata-dynamic
              Error occurred prerendering page "/dynamic-metadata-static-with-instant-false". Read more: https://nextjs.org/docs/messages/prerender-error
              Export encountered an error on /dynamic-metadata-static-with-instant-false/page: /dynamic-metadata-static-with-instant-false, exiting the build."
             `)
@@ -566,7 +566,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1255",
+             "code": "E1316",
              "description": "Next.js encountered uncached data in generateViewport().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -599,11 +599,11 @@ describe('Cache Components Errors', () => {
              This prevents the page from being prerendered, leading to a slower user experience.
 
              Ways to fix this:
-               - Use a static viewport export instead of \`generateViewport()\`
-               - Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
-               - Set \`export const instant = false\` to allow a blocking route
+               - [static] Use a static viewport export instead of \`generateViewport()\`
+               - [cache] Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
+               - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
              Error occurred prerendering page "/dynamic-viewport-static-route". Read more: https://nextjs.org/docs/messages/prerender-error
 
              > Export encountered errors on 1 path:
@@ -616,11 +616,11 @@ describe('Cache Components Errors', () => {
                This prevents the page from being prerendered, leading to a slower user experience.
 
                Ways to fix this:
-                 - Use a static viewport export instead of \`generateViewport()\`
-                 - Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [static] Use a static viewport export instead of \`generateViewport()\`
+                 - [cache] Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
                Error occurred prerendering page "/dynamic-viewport-static-route". Read more: https://nextjs.org/docs/messages/prerender-error
                Export encountered an error on /dynamic-viewport-static-route/page: /dynamic-viewport-static-route, exiting the build."
               `)
@@ -676,7 +676,7 @@ describe('Cache Components Errors', () => {
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1255",
+             "code": "E1316",
              "description": "Next.js encountered uncached data in generateViewport().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -709,11 +709,11 @@ describe('Cache Components Errors', () => {
              This prevents the page from being prerendered, leading to a slower user experience.
 
              Ways to fix this:
-               - Use a static viewport export instead of \`generateViewport()\`
-               - Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
-               - Set \`export const instant = false\` to allow a blocking route
+               - [static] Use a static viewport export instead of \`generateViewport()\`
+               - [cache] Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
+               - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-             Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+             Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
              Error occurred prerendering page "/dynamic-viewport-dynamic-route". Read more: https://nextjs.org/docs/messages/prerender-error
 
              > Export encountered errors on 1 path:
@@ -726,11 +726,11 @@ describe('Cache Components Errors', () => {
                This prevents the page from being prerendered, leading to a slower user experience.
 
                Ways to fix this:
-                 - Use a static viewport export instead of \`generateViewport()\`
-                 - Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [static] Use a static viewport export instead of \`generateViewport()\`
+                 - [cache] Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
                Error occurred prerendering page "/dynamic-viewport-dynamic-route". Read more: https://nextjs.org/docs/messages/prerender-error
                Export encountered an error on /dynamic-viewport-dynamic-route/page: /dynamic-viewport-dynamic-route, exiting the build."
               `)
@@ -768,7 +768,7 @@ describe('Cache Components Errors', () => {
           await expect(browser).toDisplayCollapsedRedbox(`
            [
              {
-               "code": "E1265",
+               "code": "E1314",
                "description": "Next.js encountered uncached data during prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -782,7 +782,7 @@ describe('Cache Components Errors', () => {
                ],
              },
              {
-               "code": "E1265",
+               "code": "E1314",
                "description": "Next.js encountered uncached data during prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -819,10 +819,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at fetchRandom (app/dynamic-root/page.tsx:62:16)
@@ -841,10 +841,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at fetchRandom (app/dynamic-root/page.tsx:62:16)
@@ -870,10 +870,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at <unknown> (app/dynamic-root/indirection.tsx:7:34)
@@ -895,10 +895,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at main (<anonymous>)
@@ -919,10 +919,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at fetchRandom (webpack:///app/dynamic-root/page.tsx:62:16)
@@ -941,10 +941,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at fetchRandom (webpack:///app/dynamic-root/page.tsx:62:16)
@@ -970,10 +970,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at a (<next-dist-dir>)
@@ -1009,10 +1009,10 @@ describe('Cache Components Errors', () => {
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at w (<next-dist-dir>)
@@ -1089,7 +1089,7 @@ describe('Cache Components Errors', () => {
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value Math.random() while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -1124,11 +1124,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at RandomReadingComponent (app/sync-random-with-fallback/page.tsx:37:23)
                      at Page (app/sync-random-with-fallback/page.tsx:18:11)
                    35 |     use(new Promise((r) => process.nextTick(r)))
@@ -1151,11 +1151,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at RandomReadingComponent (webpack:///app/sync-random-with-fallback/page.tsx:37:23)
                      at Page (webpack:///app/sync-random-with-fallback/page.tsx:18:11)
                    35 |     use(new Promise((r) => process.nextTick(r)))
@@ -1180,11 +1180,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at a (app/sync-random-with-fallback/page.tsx:37:23)
                    35 |     use(new Promise((r) => process.nextTick(r)))
                    36 |   }
@@ -1206,11 +1206,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at a (<next-dist-dir>)
                  To get a more detailed stack trace and pinpoint the issue, try one of the following:
                    - Start the app in development mode by running \`next dev\`, then open "/sync-random-with-fallback" in your browser to investigate the error.
@@ -1237,7 +1237,7 @@ describe('Cache Components Errors', () => {
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value Math.random() while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -1273,11 +1273,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at getRandomNumber (app/sync-random-without-fallback/page.tsx:32:15)
                      at RandomReadingComponent (app/sync-random-without-fallback/page.tsx:40:18)
                      at Page (app/sync-random-without-fallback/page.tsx:18:11)
@@ -1301,11 +1301,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at getRandomNumber (webpack:///app/sync-random-without-fallback/page.tsx:32:15)
                      at RandomReadingComponent (webpack:///app/sync-random-without-fallback/page.tsx:40:18)
                      at Page (webpack:///app/sync-random-without-fallback/page.tsx:18:11)
@@ -1331,11 +1331,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at a (app/sync-random-without-fallback/page.tsx:32:15)
                    30 |
                    31 | function getRandomNumber() {
@@ -1357,11 +1357,11 @@ describe('Cache Components Errors', () => {
                  This value can change between renders, so it must be either prerendered or computed later.
 
                  Ways to fix this:
-                   - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                   - Prerender and cache the value with \`"use cache"\`
-                   - Render the value on the client with \`"use client"\`
+                   - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                   - [cache] Prerender and cache the value with \`"use cache"\`
+                   - [client] Render the value on the client with \`"use client"\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-random
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                      at a (<next-dist-dir>)
                  To get a more detailed stack trace and pinpoint the issue, try one of the following:
                    - Start the app in development mode by running \`next dev\`, then open "/sync-random-without-fallback" in your browser to investigate the error.
@@ -2177,7 +2177,7 @@ describe('Cache Components Errors', () => {
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1266",
+               "code": "E1296",
                "description": "Next.js encountered the unstable value new Date() in a Client Component.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -2212,11 +2212,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at SyncIO (app/sync-attribution/guarded-async-unguarded-clientsync/client.tsx:5:16)
                      at Page (app/sync-attribution/guarded-async-unguarded-clientsync/page.tsx:22:9)
                    3 | export function SyncIO() {
@@ -2239,11 +2239,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at SyncIO (webpack:///app/sync-attribution/guarded-async-unguarded-clientsync/client.tsx:5:16)
                      at Page (webpack:///app/sync-attribution/guarded-async-unguarded-clientsync/page.tsx:22:9)
                    3 | export function SyncIO() {
@@ -2268,11 +2268,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at <unknown> (app/sync-attribution/guarded-async-unguarded-clientsync/client.tsx:5:16)
                    3 | export function SyncIO() {
                    4 |   // This is a sync IO access that should not cause an error
@@ -2294,11 +2294,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at a (<next-dist-dir>)
                  To get a more detailed stack trace and pinpoint the issue, try one of the following:
                    - Start the app in development mode by running \`next dev\`, then open "/sync-attribution/guarded-async-unguarded-clientsync" in your browser to investigate the error.
@@ -2325,7 +2325,7 @@ describe('Cache Components Errors', () => {
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1272",
+               "code": "E1310",
                "description": "Next.js encountered runtime data during prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -2360,10 +2360,10 @@ describe('Cache Components Errors', () => {
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at RequestData (app/sync-attribution/unguarded-async-guarded-clientsync/page.tsx:34:18)
@@ -2388,10 +2388,10 @@ describe('Cache Components Errors', () => {
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at a (<anonymous>)
@@ -2414,10 +2414,10 @@ describe('Cache Components Errors', () => {
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at RequestData (webpack:///app/sync-attribution/unguarded-async-guarded-clientsync/page.tsx:34:18)
@@ -2463,7 +2463,7 @@ describe('Cache Components Errors', () => {
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1266",
+               "code": "E1296",
                "description": "Next.js encountered the unstable value new Date() in a Client Component.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -2498,11 +2498,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at SyncIO (app/sync-attribution/unguarded-async-unguarded-clientsync/client.tsx:5:16)
                      at Page (app/sync-attribution/unguarded-async-unguarded-clientsync/page.tsx:22:9)
                    3 | export function SyncIO() {
@@ -2525,11 +2525,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at SyncIO (webpack:///app/sync-attribution/unguarded-async-unguarded-clientsync/client.tsx:5:16)
                      at Page (webpack:///app/sync-attribution/unguarded-async-unguarded-clientsync/page.tsx:22:9)
                    3 | export function SyncIO() {
@@ -2554,11 +2554,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at <unknown> (app/sync-attribution/unguarded-async-unguarded-clientsync/client.tsx:5:16)
                    3 | export function SyncIO() {
                    4 |   // This is a sync IO access that should not cause an error
@@ -2580,11 +2580,11 @@ describe('Cache Components Errors', () => {
                  This value would be evaluated during the prerender, instead of recomputed on each visit.
 
                  Ways to fix this:
-                   - Wrap the Client Component in \`<Suspense fallback={...}>\`
-                   - Move the read into a \`useEffect\` or event handler
-                   - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                   - [stream] Wrap the Client Component in \`<Suspense fallback={...}>\`
+                   - [defer] Move the read into a \`useEffect\` or event handler
+                   - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-                 Learn more: https://nextjs.org/docs/messages/next-prerender-current-time-client
+                 Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time-client
                      at a (<next-dist-dir>)
                  To get a more detailed stack trace and pinpoint the issue, try one of the following:
                    - Start the app in development mode by running \`next dev\`, then open "/sync-attribution/unguarded-async-unguarded-clientsync" in your browser to investigate the error.
@@ -3041,7 +3041,7 @@ describe('Cache Components Errors', () => {
 
               await expect(browser).toDisplayCollapsedRedbox(`
                {
-                 "code": "E1272",
+                 "code": "E1310",
                  "description": "Next.js encountered runtime data during prerendering.",
                  "environmentLabel": "Server",
                  "label": "Blocking Route",
@@ -3075,10 +3075,10 @@ describe('Cache Components Errors', () => {
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at Page (app/use-cache-low-expire/fast/page.tsx:3:16)
@@ -3102,10 +3102,10 @@ describe('Cache Components Errors', () => {
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at main (<anonymous>)
@@ -3129,10 +3129,10 @@ describe('Cache Components Errors', () => {
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3143,10 +3143,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3163,7 +3163,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
               await expect(browser).toDisplayCollapsedRedbox(`
                {
-                 "code": "E1272",
+                 "code": "E1310",
                  "description": "Next.js encountered runtime data during prerendering.",
                  "environmentLabel": "Server",
                  "label": "Blocking Route",
@@ -3197,10 +3197,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at Page (app/use-cache-low-expire/slow/page.tsx:3:16)
@@ -3224,10 +3224,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at main (<anonymous>)
@@ -3251,10 +3251,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3265,10 +3265,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3444,7 +3444,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
               await expect(browser).toDisplayCollapsedRedbox(`
                {
-                 "code": "E1272",
+                 "code": "E1310",
                  "description": "Next.js encountered runtime data during prerendering.",
                  "environmentLabel": "Server",
                  "label": "Blocking Route",
@@ -3478,10 +3478,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at Page (app/use-cache-revalidate-0/fast/page.tsx:3:16)
@@ -3505,10 +3505,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at main (<anonymous>)
@@ -3532,10 +3532,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3546,10 +3546,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3566,7 +3566,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
               await expect(browser).toDisplayCollapsedRedbox(`
                {
-                 "code": "E1272",
+                 "code": "E1310",
                  "description": "Next.js encountered runtime data during prerendering.",
                  "environmentLabel": "Server",
                  "label": "Blocking Route",
@@ -3600,10 +3600,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                    \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                    Ways to fix this:
-                     - Cache the data access with \`"use cache"\`
-                     - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                     - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                     - Set \`export const instant = false\` to allow a blocking route
+                     - [cache] Cache the data access with \`"use cache"\`
+                     - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                     - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                     - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                    Learn more: https://nextjs.org/docs/messages/blocking-route
                        at Page (app/use-cache-revalidate-0/slow/page.tsx:3:16)
@@ -3627,10 +3627,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                     \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                     Ways to fix this:
-                      - Cache the data access with \`"use cache"\`
-                      - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                      - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                      - Set \`export const instant = false\` to allow a blocking route
+                      - [cache] Cache the data access with \`"use cache"\`
+                      - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                      - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                      - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                     Learn more: https://nextjs.org/docs/messages/blocking-route
                         at main (<anonymous>)
@@ -3654,10 +3654,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3668,10 +3668,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                   )
@@ -3848,7 +3848,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1272",
+               "code": "E1310",
                "description": "Next.js encountered runtime data during prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -3880,10 +3880,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at Page (app/use-cache-params/[slug]/page.tsx:1:16)
@@ -3905,10 +3905,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at main (<anonymous>)
@@ -4749,7 +4749,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1272",
+               "code": "E1310",
                "description": "Next.js encountered runtime data during prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -4784,10 +4784,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at Private (app/use-cache-private-without-suspense/page.tsx:15:1)
@@ -4812,10 +4812,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at main (<anonymous>)
@@ -4839,10 +4839,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
 Ways to fix this:
-  - Cache the data access with \`"use cache"\`
-  - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-  - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-  - Set \`export const instant = false\` to allow a blocking route
+  - [cache] Cache the data access with \`"use cache"\`
+  - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+  - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+  - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
 Learn more: https://nextjs.org/docs/messages/blocking-route`
                 )
@@ -4853,10 +4853,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                  \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                  Ways to fix this:
-                   - Cache the data access with \`"use cache"\`
-                   - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                   - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                   - Set \`export const instant = false\` to allow a blocking route
+                   - [cache] Cache the data access with \`"use cache"\`
+                   - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                   - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                   - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                  Learn more: https://nextjs.org/docs/messages/blocking-route
                      at a (<next-dist-dir>)
@@ -4952,7 +4952,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1261",
+             "code": "E1305",
              "description": "Next.js encountered the unstable value Date() while prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -4987,12 +4987,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at DateReadingComponent (app/sync-io-current-time/date/page.tsx:19:16)
                    at Page (app/sync-io-current-time/date/page.tsx:11:9)
                  17 | async function DateReadingComponent() {
@@ -5014,12 +5014,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at DateReadingComponent (webpack:///app/sync-io-current-time/date/page.tsx:19:16)
                    at Page (webpack:///app/sync-io-current-time/date/page.tsx:11:9)
                  17 | async function DateReadingComponent() {
@@ -5043,12 +5043,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at a (app/sync-io-current-time/date/page.tsx:19:16)
                  17 | async function DateReadingComponent() {
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5069,12 +5069,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-current-time/date" in your browser to investigate the error.
@@ -5097,7 +5097,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1261",
+             "code": "E1305",
              "description": "Next.js encountered the unstable value Date.now() while prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -5132,12 +5132,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at DateReadingComponent (app/sync-io-current-time/date-now/page.tsx:19:21)
                    at Page (app/sync-io-current-time/date-now/page.tsx:11:9)
                  17 | async function DateReadingComponent() {
@@ -5159,12 +5159,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at DateReadingComponent (webpack:///app/sync-io-current-time/date-now/page.tsx:19:21)
                    at Page (webpack:///app/sync-io-current-time/date-now/page.tsx:11:9)
                  17 | async function DateReadingComponent() {
@@ -5188,12 +5188,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at a (app/sync-io-current-time/date-now/page.tsx:19:21)
                  17 | async function DateReadingComponent() {
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5214,12 +5214,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-current-time/date-now" in your browser to investigate the error.
@@ -5242,7 +5242,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1261",
+             "code": "E1305",
              "description": "Next.js encountered the unstable value new Date() while prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -5277,12 +5277,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at DateReadingComponent (app/sync-io-current-time/new-date/page.tsx:19:16)
                    at Page (app/sync-io-current-time/new-date/page.tsx:11:9)
                  17 | async function DateReadingComponent() {
@@ -5304,12 +5304,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at DateReadingComponent (webpack:///app/sync-io-current-time/new-date/page.tsx:19:16)
                    at Page (webpack:///app/sync-io-current-time/new-date/page.tsx:11:9)
                  17 | async function DateReadingComponent() {
@@ -5333,12 +5333,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at a (app/sync-io-current-time/new-date/page.tsx:19:16)
                  17 | async function DateReadingComponent() {
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5359,12 +5359,12 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
-                 - If the value is for telemetry, use a timing API such as \`performance.now()\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
+                 - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-current-time/new-date" in your browser to investigate the error.
@@ -5387,7 +5387,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1261",
+             "code": "E1305",
              "description": "Next.js encountered the unstable value Math.random() while prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -5422,11 +5422,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-random/math-random/page.tsx:19:21)
                    at Page (app/sync-io-random/math-random/page.tsx:11:9)
                  17 | async function SyncIOComponent() {
@@ -5448,11 +5448,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-random/math-random/page.tsx:19:21)
                    at Page (webpack:///app/sync-io-random/math-random/page.tsx:11:9)
                  17 | async function SyncIOComponent() {
@@ -5476,11 +5476,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-random/math-random/page.tsx:19:21)
                  17 | async function SyncIOComponent() {
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5501,11 +5501,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-random/math-random" in your browser to investigate the error.
@@ -5528,7 +5528,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1261",
+             "code": "E1305",
              "description": "Next.js encountered the unstable value crypto.getRandomValues() while prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -5563,11 +5563,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at SyncIOComponent (app/sync-io-web-crypto/get-random-value/page.tsx:20:10)
                    at Page (app/sync-io-web-crypto/get-random-value/page.tsx:11:9)
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5590,11 +5590,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at SyncIOComponent (webpack:///app/sync-io-web-crypto/get-random-value/page.tsx:20:10)
                    at Page (webpack:///app/sync-io-web-crypto/get-random-value/page.tsx:11:9)
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5619,11 +5619,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at a (app/sync-io-web-crypto/get-random-value/page.tsx:20:10)
                  18 |   await new Promise((r) => process.nextTick(r))
                  19 |   const buffer = new Uint8Array(8)
@@ -5645,11 +5645,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-web-crypto/get-random-value" in your browser to investigate the error.
@@ -5672,7 +5672,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1261",
+             "code": "E1305",
              "description": "Next.js encountered the unstable value crypto.randomUUID() while prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -5707,11 +5707,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at SyncIOComponent (app/sync-io-web-crypto/random-uuid/page.tsx:19:23)
                    at Page (app/sync-io-web-crypto/random-uuid/page.tsx:11:9)
                  17 | async function SyncIOComponent() {
@@ -5733,11 +5733,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at SyncIOComponent (webpack:///app/sync-io-web-crypto/random-uuid/page.tsx:19:23)
                    at Page (webpack:///app/sync-io-web-crypto/random-uuid/page.tsx:11:9)
                  17 | async function SyncIOComponent() {
@@ -5761,11 +5761,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at a (app/sync-io-web-crypto/random-uuid/page.tsx:19:23)
                  17 | async function SyncIOComponent() {
                  18 |   await new Promise((r) => process.nextTick(r))
@@ -5786,11 +5786,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-web-crypto/random-uuid" in your browser to investigate the error.
@@ -5814,7 +5814,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').generateKeyPairSync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -5830,7 +5830,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').generateKeyPairSync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -5866,11 +5866,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/generate-key-pair-sync/page.tsx:20:24)
                    at Page (app/sync-io-node-crypto/generate-key-pair-sync/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -5893,11 +5893,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/generate-key-pair-sync/page.tsx:20:24)
                  18 | async function SyncIOComponent() {
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -5921,11 +5921,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/generate-key-pair-sync/page.tsx:20:17)
                    at Page (webpack:///app/sync-io-node-crypto/generate-key-pair-sync/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -5948,11 +5948,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/generate-key-pair-sync" in your browser to investigate the error.
@@ -5976,7 +5976,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').generateKeySync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -5992,7 +5992,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').generateKeySync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6028,11 +6028,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/generate-key-sync/page.tsx:21:6)
                    at Page (app/sync-io-node-crypto/generate-key-sync/page.tsx:12:9)
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6055,11 +6055,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/generate-key-sync/page.tsx:21:6)
                  19 |   await new Promise((r) => process.nextTick(r))
                  20 |   const first = crypto
@@ -6083,11 +6083,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/generate-key-sync/page.tsx:20:17)
                    at Page (webpack:///app/sync-io-node-crypto/generate-key-sync/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6110,11 +6110,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/generate-key-sync" in your browser to investigate the error.
@@ -6138,7 +6138,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').generatePrimeSync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6154,7 +6154,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').generatePrimeSync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6190,11 +6190,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/generate-prime-sync/page.tsx:20:39)
                    at Page (app/sync-io-node-crypto/generate-prime-sync/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6217,11 +6217,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/generate-prime-sync/page.tsx:20:39)
                  18 | async function SyncIOComponent() {
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6245,11 +6245,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/generate-prime-sync/page.tsx:20:32)
                    at Page (webpack:///app/sync-io-node-crypto/generate-prime-sync/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6272,11 +6272,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/generate-prime-sync" in your browser to investigate the error.
@@ -6300,7 +6300,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value crypto.getRandomValues() while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6316,7 +6316,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value crypto.getRandomValues() while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6352,11 +6352,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at SyncIOComponent (app/sync-io-node-crypto/get-random-values/page.tsx:21:10)
                    at Page (app/sync-io-node-crypto/get-random-values/page.tsx:12:9)
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6379,11 +6379,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at a (app/sync-io-node-crypto/get-random-values/page.tsx:21:10)
                  19 |   await new Promise((r) => process.nextTick(r))
                  20 |   const first = new Uint8Array(8)
@@ -6407,11 +6407,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/get-random-values/page.tsx:21:3)
                    at Page (webpack:///app/sync-io-node-crypto/get-random-values/page.tsx:12:9)
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6434,11 +6434,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-crypto
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-crypto
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/get-random-values" in your browser to investigate the error.
@@ -6462,7 +6462,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomBytes(size) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6478,7 +6478,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomBytes(size) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6514,11 +6514,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/random-bytes/page.tsx:20:24)
                    at Page (app/sync-io-node-crypto/random-bytes/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6541,11 +6541,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/random-bytes/page.tsx:20:24)
                  18 | async function SyncIOComponent() {
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6569,11 +6569,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/random-bytes/page.tsx:20:17)
                    at Page (webpack:///app/sync-io-node-crypto/random-bytes/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6596,11 +6596,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/random-bytes" in your browser to investigate the error.
@@ -6624,7 +6624,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomFillSync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6640,7 +6640,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomFillSync(...) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6676,11 +6676,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/random-fill-sync/page.tsx:21:10)
                    at Page (app/sync-io-node-crypto/random-fill-sync/page.tsx:12:9)
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6703,11 +6703,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/random-fill-sync/page.tsx:21:10)
                  19 |   await new Promise((r) => process.nextTick(r))
                  20 |   const first = new Uint8Array(16)
@@ -6731,11 +6731,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/random-fill-sync/page.tsx:21:3)
                    at Page (webpack:///app/sync-io-node-crypto/random-fill-sync/page.tsx:12:9)
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6758,11 +6758,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/random-fill-sync" in your browser to investigate the error.
@@ -6786,7 +6786,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomInt(min, max) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6802,7 +6802,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomInt(min, max) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6838,11 +6838,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/random-int-between/page.tsx:20:24)
                    at Page (app/sync-io-node-crypto/random-int-between/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6865,11 +6865,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/random-int-between/page.tsx:20:24)
                  18 | async function SyncIOComponent() {
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -6893,11 +6893,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/random-int-between/page.tsx:20:17)
                    at Page (webpack:///app/sync-io-node-crypto/random-int-between/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -6920,11 +6920,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/random-int-between" in your browser to investigate the error.
@@ -6948,7 +6948,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomInt(min, max) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -6964,7 +6964,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomInt(min, max) while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -7000,11 +7000,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/random-int-up-to/page.tsx:20:24)
                    at Page (app/sync-io-node-crypto/random-int-up-to/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -7027,11 +7027,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/random-int-up-to/page.tsx:20:24)
                  18 | async function SyncIOComponent() {
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -7055,11 +7055,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/random-int-up-to/page.tsx:20:17)
                    at Page (webpack:///app/sync-io-node-crypto/random-int-up-to/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -7082,11 +7082,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/random-int-up-to" in your browser to investigate the error.
@@ -7110,7 +7110,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           if (isTurbopack) {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomUUID() while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -7126,7 +7126,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
           } else {
             await expect(browser).toDisplayCollapsedRedbox(`
              {
-               "code": "E1261",
+               "code": "E1305",
                "description": "Next.js encountered the unstable value require('node:crypto').randomUUID() while prerendering.",
                "environmentLabel": "Server",
                "label": "Blocking Route",
@@ -7162,11 +7162,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (app/sync-io-node-crypto/random-uuid/page.tsx:20:24)
                    at Page (app/sync-io-node-crypto/random-uuid/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -7189,11 +7189,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (app/sync-io-node-crypto/random-uuid/page.tsx:20:24)
                  18 | async function SyncIOComponent() {
                  19 |   await new Promise((r) => process.nextTick(r))
@@ -7217,11 +7217,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at SyncIOComponent (webpack:///app/sync-io-node-crypto/random-uuid/page.tsx:20:17)
                    at Page (webpack:///app/sync-io-node-crypto/random-uuid/page.tsx:12:9)
                  18 | async function SyncIOComponent() {
@@ -7244,11 +7244,11 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                This value can change between renders, so it must be either prerendered or computed later.
 
                Ways to fix this:
-                 - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-                 - Prerender and cache the value with \`"use cache"\`
-                 - Render the value on the client with \`"use client"\`
+                 - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+                 - [cache] Prerender and cache the value with \`"use cache"\`
+                 - [client] Render the value on the client with \`"use client"\`
 
-               Learn more: https://nextjs.org/docs/messages/next-prerender-random
+               Learn more: https://nextjs.org/docs/messages/blocking-prerender-random
                    at a (<next-dist-dir>)
                To get a more detailed stack trace and pinpoint the issue, try one of the following:
                  - Start the app in development mode by running \`next dev\`, then open "/sync-io-node-crypto/random-uuid" in your browser to investigate the error.
@@ -7271,7 +7271,7 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
 
           await expect(browser).toDisplayCollapsedRedbox(`
            {
-             "code": "E1265",
+             "code": "E1314",
              "description": "Next.js encountered uncached data during prerendering.",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -7306,10 +7306,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at Client (app/client-awaited-io/client.tsx:6:19)
@@ -7334,10 +7334,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at <unknown> (app/client-awaited-io/client.tsx:5:26)
@@ -7365,10 +7365,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at Client (webpack:///app/client-awaited-io/client.tsx:6:19)
@@ -7393,10 +7393,10 @@ Learn more: https://nextjs.org/docs/messages/blocking-route`
                \`fetch(...)\`, \`cookies()\`, \`headers()\`, \`params\`, \`searchParams\`, or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered, blocking the page load and leading to a slower user experience.
 
                Ways to fix this:
-                 - Cache the data access with \`"use cache"\`
-                 - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-                 - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-                 - Set \`export const instant = false\` to allow a blocking route
+                 - [cache] Cache the data access with \`"use cache"\`
+                 - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+                 - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+                 - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
                Learn more: https://nextjs.org/docs/messages/blocking-route
                    at a (<next-dist-dir>)

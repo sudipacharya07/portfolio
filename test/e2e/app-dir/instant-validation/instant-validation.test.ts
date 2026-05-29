@@ -180,7 +180,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1271",
+           "code": "E1312",
            "description": "Next.js encountered runtime data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -203,9 +203,9 @@ describe('instant validation', () => {
          \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-           - Set \`export const instant = false\` to allow a blocking route
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at body (<anonymous>)
@@ -240,7 +240,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1264",
+           "code": "E1309",
            "description": "Next.js encountered uncached data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -263,9 +263,9 @@ describe('instant validation', () => {
          \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Cache the data access with \`"use cache"\`
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - Set \`export const instant = false\` to allow a blocking route
+           - [cache] Cache the data access with \`"use cache"\`
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at body (<anonymous>)
@@ -300,7 +300,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1264",
+           "code": "E1309",
            "description": "Next.js encountered uncached data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -324,9 +324,9 @@ describe('instant validation', () => {
          \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Cache the data access with \`"use cache"\`
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - Set \`export const instant = false\` to allow a blocking route
+           - [cache] Cache the data access with \`"use cache"\`
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at div (<anonymous>)
@@ -363,7 +363,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1271",
+           "code": "E1312",
            "description": "Next.js encountered runtime data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -386,9 +386,9 @@ describe('instant validation', () => {
          \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-           - Set \`export const instant = false\` to allow a blocking route
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at body (<anonymous>)
@@ -423,7 +423,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1264",
+           "code": "E1309",
            "description": "Next.js encountered uncached data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -446,9 +446,9 @@ describe('instant validation', () => {
          \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Cache the data access with \`"use cache"\`
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - Set \`export const instant = false\` to allow a blocking route
+           - [cache] Cache the data access with \`"use cache"\`
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at body (<anonymous>)
@@ -486,7 +486,7 @@ describe('instant validation', () => {
              ],
            },
          ],
-         "code": "E1271",
+         "code": "E1312",
          "description": "Next.js encountered runtime data during a navigation.",
          "environmentLabel": "Server",
          "label": "Instant",
@@ -534,7 +534,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1271",
+           "code": "E1312",
            "description": "Next.js encountered runtime data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -557,9 +557,9 @@ describe('instant validation', () => {
          \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-           - Set \`export const instant = false\` to allow a blocking route
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at body (<anonymous>)
@@ -629,7 +629,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1271",
+           "code": "E1312",
            "description": "Next.js encountered runtime data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -652,9 +652,9 @@ describe('instant validation', () => {
          \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-           - Set \`export const instant = false\` to allow a blocking route
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at a (<anonymous>)
@@ -692,7 +692,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1264",
+           "code": "E1309",
            "description": "Next.js encountered uncached data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -716,9 +716,9 @@ describe('instant validation', () => {
          \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Cache the data access with \`"use cache"\`
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - Set \`export const instant = false\` to allow a blocking route
+           - [cache] Cache the data access with \`"use cache"\`
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at div (<anonymous>)
@@ -744,7 +744,7 @@ describe('instant validation', () => {
         )
         await expect(browser).toDisplayCollapsedRedbox(`
          {
-           "code": "E1261",
+           "code": "E1305",
            "description": "Next.js encountered the unstable value Date.now() while prerendering.",
            "environmentLabel": "Server",
            "label": "Blocking Route",
@@ -768,12 +768,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at a (app/suspense-in-root/runtime/invalid-sync-io/page.tsx:8:20)
             6 | export default async function Page() {
             7 |   await cookies()
@@ -787,12 +787,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at b (app/suspense-in-root/runtime/invalid-sync-io/page.tsx:8:20)
             6 | export default async function Page() {
             7 |   await cookies()
@@ -822,7 +822,7 @@ describe('instant validation', () => {
         )
         await expect(browser).toDisplayCollapsedRedbox(`
          {
-           "code": "E1261",
+           "code": "E1305",
            "description": "Next.js encountered the unstable value Date.now() while prerendering.",
            "environmentLabel": "Server",
            "label": "Blocking Route",
@@ -846,12 +846,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at a (app/suspense-in-root/runtime/invalid-sync-io-in-runtime-with-valid-static-parent/page.tsx:12:20)
            10 | export default async function Page() {
            11 |   await cookies()
@@ -865,12 +865,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at b (app/suspense-in-root/runtime/invalid-sync-io-in-runtime-with-valid-static-parent/page.tsx:12:20)
            10 | export default async function Page() {
            11 |   await cookies()
@@ -884,12 +884,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at c (app/suspense-in-root/runtime/invalid-sync-io-in-runtime-with-valid-static-parent/page.tsx:12:20)
            10 | export default async function Page() {
            11 |   await cookies()
@@ -925,7 +925,7 @@ describe('instant validation', () => {
         )
         await expect(browser).toDisplayCollapsedRedbox(`
          {
-           "code": "E1261",
+           "code": "E1305",
            "description": "Next.js encountered the unstable value Date.now() while prerendering.",
            "environmentLabel": "Server",
            "label": "Blocking Route",
@@ -962,12 +962,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at a (app/suspense-in-root/runtime/invalid-sync-io-after-cache-with-cookie-input/page.tsx:28:20)
            26 |   const cookiePromise = cookies().then((c) => c.get('testCookie')?.value ?? '')
            27 |   await cachedFn(cookiePromise)
@@ -1014,7 +1014,7 @@ describe('instant validation', () => {
         )
         await expect(browser).toDisplayCollapsedRedbox(`
          {
-           "code": "E1261",
+           "code": "E1305",
            "description": "Next.js encountered the unstable value Date.now() while prerendering.",
            "environmentLabel": "Server",
            "label": "Blocking Route",
@@ -1038,12 +1038,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at Module.e [as generateMetadata] (app/suspense-in-root/runtime/invalid-sync-io-in-generate-metadata/page.tsx:9:20)
             7 | export async function generateMetadata() {
             8 |   await cookies()
@@ -1057,12 +1057,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at Module.e [as generateMetadata] (app/suspense-in-root/runtime/invalid-sync-io-in-generate-metadata/page.tsx:9:20)
             7 | export async function generateMetadata() {
             8 |   await cookies()
@@ -1110,7 +1110,7 @@ describe('instant validation', () => {
         )
         await expect(browser).toDisplayCollapsedRedbox(`
          {
-           "code": "E1261",
+           "code": "E1305",
            "description": "Next.js encountered the unstable value Date.now() while prerendering.",
            "environmentLabel": "Server",
            "label": "Blocking Route",
@@ -1134,12 +1134,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at Module.d [as generateMetadata] (app/suspense-in-root/runtime/invalid-sync-io-in-layout-generate-metadata/layout.tsx:11:20)
             9 | export async function generateMetadata() {
            10 |   await cookies()
@@ -1153,12 +1153,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at Module.d [as generateMetadata] (app/suspense-in-root/runtime/invalid-sync-io-in-layout-generate-metadata/layout.tsx:11:20)
             9 | export async function generateMetadata() {
            10 |   await cookies()
@@ -1172,12 +1172,12 @@ describe('instant validation', () => {
          This value can change between renders, so it must be either prerendered or computed later.
 
          Ways to fix this:
-           - Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
-           - Prerender and cache the value with \`"use cache"\`
-           - Render the value on the client with \`"use client"\`
-           - If the value is for telemetry, use a timing API such as \`performance.now()\`
+           - [dynamic] Render at request time by adding a dynamic data access (e.g. \`await connection()\`) before this call
+           - [cache] Prerender and cache the value with \`"use cache"\`
+           - [client] Render the value on the client with \`"use client"\`
+           - [measure] If the value is for telemetry, use a timing API such as \`performance.now()\`
 
-         Learn more: https://nextjs.org/docs/messages/next-prerender-runtime-current-time
+         Learn more: https://nextjs.org/docs/messages/blocking-prerender-current-time
              at Module.d [as generateMetadata] (app/suspense-in-root/runtime/invalid-sync-io-in-layout-generate-metadata/layout.tsx:11:20)
             9 | export async function generateMetadata() {
            10 |   await cookies()
@@ -1252,7 +1252,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1264",
+           "code": "E1309",
            "description": "Next.js encountered uncached data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -1276,9 +1276,9 @@ describe('instant validation', () => {
          \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Cache the data access with \`"use cache"\`
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - Set \`export const instant = false\` to allow a blocking route
+           - [cache] Cache the data access with \`"use cache"\`
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at div (<anonymous>)
@@ -1316,7 +1316,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1264",
+           "code": "E1309",
            "description": "Next.js encountered uncached data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -1340,9 +1340,9 @@ describe('instant validation', () => {
          \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Cache the data access with \`"use cache"\`
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - Set \`export const instant = false\` to allow a blocking route
+           - [cache] Cache the data access with \`"use cache"\`
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at div (<anonymous>)
@@ -1393,7 +1393,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -1416,9 +1416,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at body (<anonymous>)
@@ -1481,7 +1481,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -1504,9 +1504,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -1542,7 +1542,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1264",
+             "code": "E1309",
              "description": "Next.js encountered uncached data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -1565,9 +1565,9 @@ describe('instant validation', () => {
            \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Cache the data access with \`"use cache"\`
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - Set \`export const instant = false\` to allow a blocking route
+             - [cache] Cache the data access with \`"use cache"\`
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -1606,7 +1606,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -1629,9 +1629,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -1668,7 +1668,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -1691,9 +1691,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -1730,7 +1730,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -1753,9 +1753,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -2383,7 +2383,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1252",
+             "code": "E1311",
              "description": "Next.js encountered runtime data in generateViewport().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -2406,10 +2406,10 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` in \`generateViewport()\` prevents the page from being prerendered, leading to a slower user experience.
 
            Ways to fix this:
-             - Use a static viewport export instead of \`generateViewport()\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [static] Use a static viewport export instead of \`generateViewport()\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-           Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+           Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
                at ignore-listed frames
            Build-time instant validation failed for route "/suspense-in-root/head/invalid-runtime-viewport-in-static".
            To get a more detailed stack trace and pinpoint the issue, try one of the following:
@@ -2442,7 +2442,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1255",
+             "code": "E1316",
              "description": "Next.js encountered uncached data in generateViewport().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -2465,10 +2465,10 @@ describe('instant validation', () => {
            \`fetch(...)\` or \`connection()\` in \`generateViewport()\` prevents the page from being prerendered, leading to a slower user experience.
 
            Ways to fix this:
-             - Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [cache] Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-           Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+           Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
                at ignore-listed frames
            Build-time instant validation failed for route "/suspense-in-root/head/invalid-dynamic-viewport-in-runtime".
            To get a more detailed stack trace and pinpoint the issue, try one of the following:
@@ -2539,7 +2539,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1255",
+             "code": "E1316",
              "description": "Next.js encountered uncached data in generateViewport().",
              "environmentLabel": "Server",
              "label": "Blocking Route",
@@ -2562,10 +2562,10 @@ describe('instant validation', () => {
            \`fetch(...)\` or \`connection()\` in \`generateViewport()\` prevents the page from being prerendered, leading to a slower user experience.
 
            Ways to fix this:
-             - Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [cache] Cache the viewport data with \`"use cache"\` in \`generateViewport()\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
-           Learn more: https://nextjs.org/docs/messages/next-prerender-dynamic-viewport
+           Learn more: https://nextjs.org/docs/messages/blocking-prerender-viewport-dynamic
                at ignore-listed frames
            Build-time instant validation failed for route "/suspense-in-root/head/invalid-dynamic-viewport-in-blocking-inside-static".
            To get a more detailed stack trace and pinpoint the issue, try one of the following:
@@ -2598,7 +2598,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -2621,9 +2621,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -2659,7 +2659,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -2682,9 +2682,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -2721,7 +2721,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -2744,9 +2744,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -2783,7 +2783,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -2806,9 +2806,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -2845,7 +2845,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -2868,9 +2868,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -2914,7 +2914,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -2937,9 +2937,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at a (<anonymous>)
@@ -2990,7 +2990,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -3013,9 +3013,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -3060,7 +3060,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -3083,9 +3083,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -3131,7 +3131,7 @@ describe('instant validation', () => {
                ],
              },
            ],
-           "code": "E1271",
+           "code": "E1312",
            "description": "Next.js encountered runtime data during a navigation.",
            "environmentLabel": "Server",
            "label": "Instant",
@@ -3154,9 +3154,9 @@ describe('instant validation', () => {
          \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
          Ways to fix this:
-           - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-           - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-           - Set \`export const instant = false\` to allow a blocking route
+           - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+           - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+           - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
          Learn more: https://nextjs.org/docs/messages/blocking-route
              at body (<anonymous>)
@@ -3199,7 +3199,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -3250,7 +3250,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -3273,9 +3273,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -3314,7 +3314,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -3337,9 +3337,9 @@ describe('instant validation', () => {
            \`cookies()\`, \`headers()\`, \`params\`, or \`searchParams\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
-             - Set \`export const instant = false\` to allow a blocking route
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [cache] If the runtime data is \`params\` and they're known, prerender them with \`generateStaticParams\`
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at div (<anonymous>)
@@ -3379,7 +3379,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1271",
+             "code": "E1312",
              "description": "Next.js encountered runtime data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
@@ -3459,10 +3459,10 @@ describe('instant validation', () => {
              app/suspense-in-root/static/multi-depth-deferred-fallback/inner/page.tsx
 
            Ways to fix this:
-             - Render the dropped segment
-             - Set \`export const instant = false\` on the dropped segment to skip validation
+             - [render] Render the dropped segment
+             - [ignore] Set \`export const unstable_instant = false\` on the dropped segment to skip validation
 
-           Learn more: https://nextjs.org/docs/messages/unrendered-instant-segment
+           Learn more: https://nextjs.org/docs/messages/instant-unrendered-segment
                at ignore-listed frames
            Build-time instant validation failed for route "/suspense-in-root/static/multi-depth-deferred-fallback/inner".
            To get a more detailed stack trace and pinpoint the issue, try one of the following:
@@ -3517,10 +3517,10 @@ describe('instant validation', () => {
              app/suspense-in-root/static/test-firstmod/inter/layout.tsx
 
            Ways to fix this:
-             - Render the dropped segment
-             - Set \`export const instant = false\` on the dropped segment to skip validation
+             - [render] Render the dropped segment
+             - [ignore] Set \`export const unstable_instant = false\` on the dropped segment to skip validation
 
-           Learn more: https://nextjs.org/docs/messages/unrendered-instant-segment
+           Learn more: https://nextjs.org/docs/messages/instant-unrendered-segment
                at ignore-listed frames
            Build-time instant validation failed for route "/suspense-in-root/static/test-firstmod/inter/inner".
            To get a more detailed stack trace and pinpoint the issue, try one of the following:
@@ -3575,10 +3575,10 @@ describe('instant validation', () => {
              app/suspense-in-root/static/test-multi-unrendered/page.tsx
 
            Ways to fix this:
-             - Render the dropped segment
-             - Set \`export const instant = false\` on the dropped segment to skip validation
+             - [render] Render the dropped segment
+             - [ignore] Set \`export const unstable_instant = false\` on the dropped segment to skip validation
 
-           Learn more: https://nextjs.org/docs/messages/unrendered-instant-segment
+           Learn more: https://nextjs.org/docs/messages/instant-unrendered-segment
                at ignore-listed frames
            Build-time instant validation failed for route "/suspense-in-root/static/test-multi-unrendered".
            To get a more detailed stack trace and pinpoint the issue, try one of the following:
@@ -3651,9 +3651,9 @@ describe('instant validation', () => {
            \`fetch(...)\` or \`connection()\` accessed outside of \`<Suspense>\` prevents the route from being prerendered or the navigation from being instant, leading to a slower user experience.
 
            Ways to fix this:
-             - Cache the data access with \`"use cache"\`
-             - Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
-             - Set \`export const instant = false\` to allow a blocking route
+             - [cache] Cache the data access with \`"use cache"\`
+             - [stream] Provide a placeholder with \`<Suspense fallback={...}>\` around the data access
+             - [block] Set \`export const unstable_instant = false\` to allow a blocking route
 
            Learn more: https://nextjs.org/docs/messages/blocking-route
                at body (<anonymous>)
@@ -3688,7 +3688,7 @@ describe('instant validation', () => {
                  ],
                },
              ],
-             "code": "E1264",
+             "code": "E1309",
              "description": "Next.js encountered uncached data during a navigation.",
              "environmentLabel": "Server",
              "label": "Instant",
